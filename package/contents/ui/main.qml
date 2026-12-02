@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
-import QtQuick.Layouts
 import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as Plasma5Support
 import "usageparser.js" as UsageParser
 
@@ -60,11 +57,25 @@ PlasmoidItem {
     readonly property string fetchScriptPath: Qt.resolvedUrl("../scripts/fetch_usage.sh").toString().replace(/^file:\/\//, "")
     readonly property string fetchAgyCmd: "sh " + shQuotePath(root.fetchScriptPath) + " --mode agy"
     readonly property string fetchSnapshotCmd: root.configuredSnapshotPath !== ""
-        ? "env ANTIGRAVITY_USAGE_SNAPSHOT=" + shQuotePath(root.configuredSnapshotPath) + " sh " + shQuotePath(root.fetchScriptPath) + " --mode snapshot"
+        ? "env SNAPSHOT_FILE=" + shQuotePath(root.configuredSnapshotPath) + " sh " + shQuotePath(root.fetchScriptPath) + " --mode snapshot"
         : "sh " + shQuotePath(root.fetchScriptPath) + " --mode snapshot"
     readonly property string activeFetchCmd: root.dataSourceMode === "snapshot"
         ? root.fetchSnapshotCmd
         : root.fetchAgyCmd
+
+    // Shared in-widget translations instance for panel, popup, and tooltip text.
+    // qmllint disable
+    Translations {
+    // qmllint enable
+        id: trans
+        currentLanguage: Plasmoid.configuration.language || "auto"
+    }
+
+    readonly property var translations: trans
+
+    function tr(text, params) {
+        return trans.tr(text, params)
+    }
 
     // Lazy Loader for optional QtQuick.LocalStorage (D-009 guardrail #3).
     // qmllint disable
@@ -314,123 +325,39 @@ PlasmoidItem {
         }
     }
 
-    // Minimal M1.2 stub representations (replaced by CompactView in M1.3 and FullView in M1.4).
-    compactRepresentation: Item {
-        implicitWidth: compactLabel.implicitWidth + Kirigami.Units.smallSpacing * 2
-        implicitHeight: compactLabel.implicitHeight + Kirigami.Units.smallSpacing * 2
-
-        PlasmaComponents.Label {
-            id: compactLabel
-            anchors.centerIn: parent
-            text: {
-                if (root.isLoading) {
-                    return "..."
-                }
-                if (root.primaryPool && root.primaryPool.fiveHourRemainingPct !== null) {
-                    var pct = root.displayPct(root.primaryPool.fiveHourRemainingPct)
-                    return pct !== null ? (Math.round(pct) + "%") : "--"
-                }
-                return "AGY"
-            }
-            textFormat: Text.PlainText
-        }
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: root.expanded = !root.expanded
+    compactRepresentation: CompactView {
+        rootItem: root
+        tr: function(k, p) {
+            return root.tr(k, p)
         }
     }
 
-    fullRepresentation: Item {
-        id: fullStub
-        Layout.minimumWidth: Kirigami.Units.gridUnit * 14
-        Layout.preferredWidth: Kirigami.Units.gridUnit * 16
-        Layout.preferredHeight: stubColumn.implicitHeight + Kirigami.Units.largeSpacing * 2
-
-        Column {
-            id: stubColumn
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.top: parent.top
-            anchors.margins: Kirigami.Units.largeSpacing
-            spacing: Kirigami.Units.smallSpacing
-
-            PlasmaComponents.Label {
-                width: stubColumn.width
-                text: "Antigravity Usage"
-                font.bold: true
-                textFormat: Text.PlainText
-            }
-
-            PlasmaComponents.Label {
-                width: stubColumn.width
-                visible: root.hasData && root.primaryPool !== null
-                text: {
-                    if (!root.primaryPool) {
-                        return ""
-                    }
-                    var fivePct = root.displayPct(root.primaryPool.fiveHourRemainingPct)
-                    var weekPct = root.displayPct(root.primaryPool.weeklyRemainingPct)
-                    var suffix = root.showRemaining ? " remaining" : " used"
-                    return root.primaryPool.label + ": 5h "
-                        + (fivePct !== null ? Math.round(fivePct) + "%" : "--")
-                        + " / 7d "
-                        + (weekPct !== null ? Math.round(weekPct) + "%" : "--")
-                        + suffix
-                }
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-            }
-
-            PlasmaComponents.Label {
-                width: stubColumn.width
-                visible: !root.hasData && root.errorMessage === ""
-                text: "No quota data loaded yet. Click Refresh to fetch Gemini usage."
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-            }
-
-            PlasmaComponents.Label {
-                width: stubColumn.width
-                visible: root.errorMessage !== ""
-                text: root.errorMessage
-                color: Kirigami.Theme.negativeTextColor
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-            }
-
-            PlasmaComponents.Label {
-                width: stubColumn.width
-                visible: root.lastFetchedAt !== ""
-                text: "Updated: " + root.formatRelativeAge(root.lastFetchedAt)
-                    + (root.dataSourceLabel !== "" ? " (" + root.dataSourceLabel + ")" : "")
-                    + (root.isStale ? " [stale]" : "")
-                font.pointSize: Kirigami.Theme.smallFont.pointSize
-                opacity: 0.75
-                textFormat: Text.PlainText
-            }
-
-            PlasmaComponents.Button {
-                text: root.isLoading ? "Refreshing..." : "Refresh"
-                enabled: !root.isLoading
-                onClicked: root.refreshUsage()
-            }
-        }
+    fullRepresentation: FullView {
+        rootItem: root
+        trans: trans
     }
 
-    toolTipMainText: "Antigravity Usage"
+    toolTipMainText: root.tr("Antigravity Usage")
     toolTipSubText: {
+        var ver = trans.version
         if (root.hasData && root.primaryPool) {
             var fivePct = root.displayPct(root.primaryPool.fiveHourRemainingPct)
             var weekPct = root.displayPct(root.primaryPool.weeklyRemainingPct)
-            var labelSuffix = root.showRemaining ? " left" : " used"
-            return root.primaryPool.label
-                + " — 5h: " + (fivePct !== null ? Math.round(fivePct) + "%" + labelSuffix : "--")
-                + " | 7d: " + (weekPct !== null ? Math.round(weekPct) + "%" + labelSuffix : "--")
+            var labelSuffix = " " + root.tr(root.showRemaining ? "left" : "used")
+            var poolName = root.primaryPool.label === "Gemini Models"
+                ? root.tr("Gemini Models")
+                : root.primaryPool.label
+            var summary = poolName
+                + " — " + root.tr("5h") + ": " + (fivePct !== null ? Math.round(fivePct) + "%" + labelSuffix : "--")
+                + " | " + root.tr("7d") + ": " + (weekPct !== null ? Math.round(weekPct) + "%" + labelSuffix : "--")
+            return ver >= 0 ? summary : summary
+        }
+        if (root.errorCode !== "") {
+            return ver >= 0 ? trans.errorTitle(root.errorCode) : root.errorMessage
         }
         if (root.errorMessage !== "") {
             return root.errorMessage
         }
-        return "Click to open and refresh Gemini quota usage"
+        return ver >= 0 ? root.tr("Click to open and refresh Gemini quota usage") : ""
     }
 }
