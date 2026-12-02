@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2025-2026 izll
+    SPDX-FileCopyrightText: 2026 Fabian Drywa
+    SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+
+    <group name="General">
+        <entry name="language" type="String">
+            <label>UI language code or "auto" to follow the system locale</label>
+            <default>auto</default>
+        </entry>
+        <entry name="autoRefreshEnabled" type="Bool">
+            <label>Enable optional periodic background refresh (off by default; manual on-click refresh is default)</label>
+            <default>false</default>
+        </entry>
+        <entry name="refreshIntervalMinutes" type="Int">
+            <label>Automatic refresh interval in minutes when auto-refresh is enabled</label>
+            <default>15</default>
+            <min>5</min>
+            <max>120</max>
+        </entry>
+        <entry name="dataSourceMode" type="String">
+            <label>Active quota data source mode ("agy" or "snapshot")</label>
+            <default>agy</default>
+        </entry>
+        <entry name="snapshotPath" type="String">
+            <label>Optional path to passive local snapshot JSON (empty uses default ~/.cache/plasma-antigravity-usage/usage.json)</label>
+            <default></default>
+        </entry>
+    </group>
+
+    <group name="Panel">
+        <entry name="panelStyle" type="String">
+            <label>Compact panel display style ("ring", "text", or "bar")</label>
+            <default>ring</default>
+        </entry>
+        <entry name="panelScale" type="Int">
+            <label>Compact panel metrics scale percentage (100 = default)</label>
+            <default>100</default>
+            <min>50</min>
+            <max>200</max>
+        </entry>
+        <entry name="showRemaining" type="Bool">
+            <label>Show remaining quota percentage instead of used percentage</label>
+            <default>true</default>
+        </entry>
+        <entry name="showWindowLabels" type="Bool">
+            <label>Show 5h and 7d window labels on compact panel metrics</label>
+            <default>true</default>
+        </entry>
+        <entry name="ringCenterMode" type="String">
+            <label>Content rendered inside compact panel rings ("percent", "logo", or "both")</label>
+            <default>percent</default>
+        </entry>
+        <entry name="showFiveHourInPanel" type="Bool">
+            <label>Show primary Gemini 5-hour quota window in the panel</label>
+            <default>true</default>
+        </entry>
+        <entry name="showWeeklyInPanel" type="Bool">
+            <label>Show primary Gemini weekly quota window in the panel</label>
+            <default>true</default>
+        </entry>
+        <entry name="timeProportionalColors" type="Bool">
+            <label>Use time-proportional pacing colors relative to reset window progress</label>
+            <default>true</default>
+        </entry>
+    </group>
+
+    <group name="Popup">
+        <entry name="popupStyle" type="String">
+            <label>Popup visual layout style ("card" or "classic")</label>
+            <default>card</default>
+        </entry>
+        <entry name="showExtraPools" type="Bool">
+            <label>Show additional Gemini-specific quota pools in the popup when available</label>
+            <default>true</default>
+        </entry>
+        <entry name="showTrendChart" type="Bool">
+            <label>Show the 7-day usage trend chart in the popup</label>
+            <default>true</default>
+        </entry>
+        <entry name="showSourceFooter" type="Bool">
+            <label>Show data source and last-updated timestamp in the popup footer</label>
+            <default>true</default>
+        </entry>
+    </group>
+
+    <group name="Cache">
+        <entry name="usageCache" type="String">
+            <label>Internal fallback cache for the latest normalized usage payload (never bind to cfg_ on config pages)</label>
+            <default></default>
+        </entry>
+        <entry name="historyCache" type="String">
+            <label>Internal fallback cache for the 7-day usage trend history JSON (never bind to cfg_ on config pages)</label>
+            <default></default>
+        </entry>
+    </group>
+</kcfg>
