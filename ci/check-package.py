@@ -30,7 +30,7 @@ SERPENT_URL_RE = re.compile(
 
 XMLHTTPREQUEST_RE = re.compile(r"\bXMLHttpRequest\b")
 CFG_CACHE_PROP_RE = re.compile(
-    r"\bproperty\s+\w+\s+(cfg_[A-Za-z0-9_]*(?:cache|history|snapshot)[A-Za-z0-9_]*)\b",
+    r"\bproperty\s+\w+\s+(cfg_[A-Za-z0-9_]*(?:cache|history|snapshot(?!path\b))[A-Za-z0-9_]*)\b",
     re.IGNORECASE,
 )
 # Detect dynamic command strings in DataSource.connectSource(...) or connectedSources: [...]

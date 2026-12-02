@@ -408,6 +408,20 @@ if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_cfg" >/dev/null 2>&1; 
     fail "check-package.py failed to reject cfg_usageCache in configGeneral.qml"
 fi
 
+# 5b2. cfg_usageSnapshot rejection in configSource.qml
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_cfg_snap_bad"
+printf 'import QtQuick\nItem { property string cfg_usageSnapshot: "" }\n' > "$TMP_DIR/pkg_cfg_snap_bad/contents/ui/configSource.qml"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_cfg_snap_bad" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject cfg_usageSnapshot in configSource.qml"
+fi
+
+# 5b3. User-facing cfg_snapshotPath must be accepted in configSource.qml
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_cfg_snap_ok"
+printf 'import QtQuick\nItem { property string cfg_snapshotPath: "" }\n' > "$TMP_DIR/pkg_cfg_snap_ok/contents/ui/configSource.qml"
+if ! python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_cfg_snap_ok" >/dev/null 2>&1; then
+    fail "check-package.py rejected allowed cfg_snapshotPath in configSource.qml"
+fi
+
 # 5c. Dynamic connectSource command rejection
 cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_dyn"
 printf '\nItem { function run(ts) { ds.connectSource("sh fetch.sh " + ts) } }\n' >> "$TMP_DIR/pkg_dyn/contents/ui/main.qml"
