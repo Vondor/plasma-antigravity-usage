@@ -142,7 +142,49 @@ PY
 if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_url" >/dev/null 2>&1; then
     fail "check-package.py failed to reject serpentsoftware.de Website URL"
 fi
-echo "  OK: static Plasma 6 guardrails catch forbidden patterns"
+
+# 5e. Guardrail #3: bare import QtQuick.LocalStorage outside CacheStore.qml must be rejected
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_ls_bad"
+printf 'import QtQuick\nimport QtQuick.LocalStorage\nItem {}\n' > "$TMP_DIR/pkg_ls_bad/contents/ui/main.qml"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_ls_bad" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject bare import QtQuick.LocalStorage in main.qml"
+fi
+
+# 5f. Guardrail #3: import QtQuick.LocalStorage inside CacheStore.qml must be accepted
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_ls_ok"
+printf 'import QtQuick\nimport QtQuick.LocalStorage\nQtObject {}\n' > "$TMP_DIR/pkg_ls_ok/contents/ui/CacheStore.qml"
+if ! python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_ls_ok" >/dev/null 2>&1; then
+    fail "check-package.py rejected allowed import QtQuick.LocalStorage inside CacheStore.qml"
+fi
+
+# 5g. Guardrail #3: direct CacheStore instantiation in QML must be rejected
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_cs_direct"
+printf '\nItem { CacheStore { id: store } }\n' >> "$TMP_DIR/pkg_cs_direct/contents/ui/main.qml"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_cs_direct" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject direct CacheStore instantiation in main.qml"
+fi
+
+# 5h. Guardrail #6 / D-012: --csrf_token local-RPC scraping in fetch_usage.sh must be rejected
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_csrf"
+printf '\nprintf "%%s\\n" "--csrf_token"\n' >> "$TMP_DIR/pkg_csrf/contents/scripts/fetch_usage.sh"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_csrf" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject --csrf_token in fetch_usage.sh"
+fi
+
+# 5i. Guardrail #6 / D-012: undocumented internal Google endpoint in package/ must be rejected
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_oauth_url"
+printf '\nItem { property string u: "https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary" }\n' >> "$TMP_DIR/pkg_oauth_url/contents/ui/main.qml"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_oauth_url" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject cloudcode-pa.googleapis.com in package/"
+fi
+
+# 5j. Guardrail #6 / D-012: external Antigravity Desktop config/token path in package/ must be rejected
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_oauth_cfg"
+printf '\nTOKEN_FILE="/home/example/.config/Antigravity/token.json"\n' >> "$TMP_DIR/pkg_oauth_cfg/contents/scripts/fetch_usage.sh"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_oauth_cfg" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject .config/Antigravity in package/"
+fi
+echo "  OK: static Plasma 6 guardrails catch forbidden patterns (and permit CacheStore.qml LocalStorage)"
 
 echo "[6/6] Testing ci/build-plasmoid.sh version stamping and archive integrity..."
 BUILD_OUT="$TMP_DIR/dist"

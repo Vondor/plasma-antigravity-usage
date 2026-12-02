@@ -38,6 +38,25 @@ CONNECT_SOURCE_CALL_RE = re.compile(r"\bconnectSource\s*\(([^)]*)\)", re.DOTALL)
 CONNECTED_SOURCES_RE = re.compile(r"\bconnectedSources\s*:\s*([^\n;}]+)")
 
 
+# Guardrail #3 (D-009): QtQuick.LocalStorage only inside CacheStore.qml; never instantiate CacheStore directly.
+LOCAL_STORAGE_IMPORT_RE = re.compile(r"(?:^|[.\s;])import\s+QtQuick\.LocalStorage\b")
+DIRECT_CACHESTORE_RE = re.compile(r"\bCacheStore\s*\{")
+
+# Guardrail #6 / D-012: No local-RPC (--csrf_token) or external OAuth/credential-store scraping.
+FORBIDDEN_SCRAPE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("local-RPC csrf_token scraping", re.compile(r"(?i)(?:--)?csrf_token\b")),
+    ("undocumented Google internal endpoint", re.compile(r"(?i)cloudcode-pa\.googleapis\.com")),
+    ("undocumented quota RPC method", re.compile(r"(?i)\bretrieveUserQuotaSummary\b")),
+    ("undocumented internal API path", re.compile(r"(?i)\bv1internal\b")),
+    ("Antigravity Desktop config/token read", re.compile(r"(?i)\.config/Antigravity\b")),
+    ("VS Code config/token read", re.compile(r"(?i)\.config/Code\b")),
+    ("Chrome profile/credential read", re.compile(r"(?i)\.config/google-chrome\b")),
+    ("KWallet credential store scraping", re.compile(r"(?i)\bkwallet\b")),
+    ("GNOME keyring file scraping", re.compile(r"(?i)login\.keyring\b")),
+    ("OAuth client_secret extraction", re.compile(r"(?i)\bclient_secret\b")),
+)
+
+
 def strip_js_comments(text: str) -> str:
     """Strip // and /* ... */ comments while preserving string literals and line count."""
     out: list[str] = []
@@ -74,6 +93,57 @@ def strip_js_comments(text: str) -> str:
                 i += 1
             i += 2
             continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def strip_sh_comments(text: str) -> str:
+    """Strip POSIX shell # comments while preserving quotes, ${#var}, and line count."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    in_single = False
+    in_double = False
+    while i < n:
+        ch = text[i]
+        if in_single:
+            out.append(ch)
+            if ch == "'":
+                in_single = False
+            i += 1
+            continue
+        if in_double:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_double = False
+            i += 1
+            continue
+        if ch == "\\" and i + 1 < n:
+            out.append(ch)
+            out.append(text[i + 1])
+            i += 2
+            continue
+        if ch == "'":
+            in_single = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == '"':
+            in_double = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "#":
+            prev = text[i - 1] if i > 0 else "\n"
+            if prev in ("\n", " ", "\t", ";", "&", "|", "(", ")"):
+                while i < n and text[i] != "\n":
+                    i += 1
+                continue
         out.append(ch)
         i += 1
     return "".join(out)
@@ -165,12 +235,12 @@ def validate_layout(package_dir: Path, errors: list[str]) -> None:
 
 
 def validate_qml_guardrails(package_dir: Path, errors: list[str]) -> None:
-    ui_dir = package_dir / "contents" / "ui"
-    if not ui_dir.is_dir():
+    contents_dir = package_dir / "contents"
+    if not contents_dir.is_dir():
         return
 
     qml_files = sorted(
-        list(ui_dir.rglob("*.qml")) + list(ui_dir.rglob("*.js"))
+        list(contents_dir.rglob("*.qml")) + list(contents_dir.rglob("*.js"))
     )
     for qml_file in qml_files:
         try:
@@ -196,6 +266,26 @@ def validate_qml_guardrails(package_dir: Path, errors: list[str]) -> None:
                 f"{qml_file}:{lineno}: forbidden XMLHttpRequest usage "
                 "(AGENTS.md section 2 guardrail #2 / D-009)"
             )
+
+        # Guardrail #3 (D-009): QtQuick.LocalStorage only inside CacheStore.qml,
+        # and CacheStore must only be loaded lazily via a Loader.
+        if qml_file.name != "CacheStore.qml":
+            for match in LOCAL_STORAGE_IMPORT_RE.finditer(stripped):
+                lineno = stripped.count("\n", 0, match.start()) + 1
+                errors.append(
+                    f"{qml_file}:{lineno}: forbidden bare QtQuick.LocalStorage import "
+                    "outside CacheStore.qml; load CacheStore.qml lazily via a Loader "
+                    "(AGENTS.md section 2 guardrail #3 / D-009 / D-042)"
+                )
+
+        if qml_file.suffix == ".qml":
+            for match in DIRECT_CACHESTORE_RE.finditer(stripped):
+                lineno = stripped.count("\n", 0, match.start()) + 1
+                errors.append(
+                    f"{qml_file}:{lineno}: forbidden direct CacheStore instantiation; "
+                    "load CacheStore.qml lazily via a Loader "
+                    "(AGENTS.md section 2 guardrail #3 / D-009 / D-042)"
+                )
 
         # Guardrail #5 (D-009): No cfg_ bindings for internal cache keys on config pages.
         if qml_file.name.lower().startswith("config") and qml_file.suffix == ".qml":
@@ -229,6 +319,33 @@ def validate_qml_guardrails(package_dir: Path, errors: list[str]) -> None:
                 )
 
 
+def validate_credential_guardrails(package_dir: Path, errors: list[str]) -> None:
+    """Enforce Guardrail #6 / D-012 across all QML, JS, and shell scripts in package/."""
+    code_files = sorted(
+        list(package_dir.rglob("*.qml"))
+        + list(package_dir.rglob("*.js"))
+        + list(package_dir.rglob("*.sh"))
+    )
+    for code_file in code_files:
+        try:
+            raw = code_file.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append(f"Unable to read {code_file}: {exc}")
+            continue
+
+        stripped = (
+            strip_sh_comments(raw) if code_file.suffix == ".sh" else strip_js_comments(raw)
+        )
+
+        for label, pattern in FORBIDDEN_SCRAPE_PATTERNS:
+            for match in pattern.finditer(stripped):
+                lineno = stripped.count("\n", 0, match.start()) + 1
+                errors.append(
+                    f"{code_file}:{lineno}: forbidden {label} pattern {match.group(0)!r} "
+                    "(AGENTS.md section 2 guardrail #6 / D-012 / D-042)"
+                )
+
+
 def main(argv: list[str]) -> int:
     repo_root = Path(__file__).resolve().parent.parent
     if len(argv) > 2:
@@ -244,6 +361,7 @@ def main(argv: list[str]) -> int:
     validate_metadata(package_dir, errors)
     validate_layout(package_dir, errors)
     validate_qml_guardrails(package_dir, errors)
+    validate_credential_guardrails(package_dir, errors)
 
     if errors:
         print(f"Package validation failed for {package_dir}:", file=sys.stderr)
