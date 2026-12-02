@@ -8,7 +8,7 @@
         ],
         "Category": "System Information",
         "Description": "Monitor Google Antigravity / Gemini usage quotas in KDE Plasma 6",
-        "Icon": "utilities-system-monitor",
+        "Icon": "antigravity-usage-widget",
         "Id": "io.github.vondor.antigravityusage",
         "License": "GPL-3.0-or-later",
         "Name": "Antigravity Usage",
