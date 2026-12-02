@@ -17,11 +17,11 @@ Status values: `todo` · `doing` · `done`. Step lists below leave a blank line 
 
 ## M0 Steps — Governance, Docs & CI
 
-- **M0.1 — Governance, Docs & Decision Ledger Seed** | Scope: `AGENTS.md` (mission, principles, boundaries, 6 Plasma 6 guardrails, human gates, D-011 DCO/self-merge policy), `GEMINI.md`, `docs/README.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md` (`D-001`..`D-015` seeded, `D-016`..`D-040` `Reserved`), `docs/GLOSSARY.md` | Needs: Phase 0 Go | Tier, effort: Standard, medium | Human gate: Yes | Status: `doing`
+- **M0.1 — Governance, Docs & Decision Ledger Seed** | Scope: `AGENTS.md` (mission, principles, boundaries, 6 Plasma 6 guardrails, human gates, D-011 DCO/self-merge policy), `GEMINI.md`, `docs/README.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md` (`D-001`..`D-015` seeded, `D-016`..`D-040` `Reserved`), `docs/GLOSSARY.md` | Needs: Phase 0 Go | Tier, effort: Standard, medium | Human gate: Yes | Status: `done (#1)`
 
-- **M0.2 — Licensing, REUSE, SerpentSoftware Branding & GitHub Templates** | Scope: `LICENSES/GPL-3.0-or-later.txt`, `LICENSES/LicenseRef-SerpentSoftware-Logo.txt`, `REUSE.toml`, `docs/branding/*`, `docs/THIRD_PARTY.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/*`, `README.md` | Needs: `M0.1` merged | Tier, effort: Standard, medium | Human gate: Yes | Status: `todo`
+- **M0.2 — Licensing, REUSE, SerpentSoftware Branding & GitHub Templates** | Scope: `LICENSES/GPL-3.0-or-later.txt`, `LICENSES/LicenseRef-SerpentSoftware-Logo.txt`, `REUSE.toml`, `docs/branding/*`, `docs/THIRD_PARTY.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/*`, `README.md` | Needs: `M0.1` merged | Tier, effort: Standard, medium | Human gate: Yes | Status: `done (#2)`
 
-- **M0.3 — Versioning (`0.YYMMDD.N`), Lint/Package/Parser-Test Harness, CI Workflows & Stub Plasmoid** | Scope: `ci/build-version.sh`, `ci/check-package.py`, `ci/build-plasmoid.sh`, `tests/test_parser.sh` + synthetic fixture, stub `package/metadata.json` (`io.github.vondor.antigravityusage`), stub `package/contents/ui/main.qml`, stub `package/contents/scripts/fetch_usage.sh`, `.github/workflows/ci.yml` | Needs: `M0.1` merged (runs alongside `M0.2`) | Tier, effort: Standard, high | Human gate: No | Status: `todo`
+- **M0.3 — Versioning (`0.YYMMDD.N`), Lint/Package/Parser-Test Harness, CI Workflows & Stub Plasmoid** | Scope: `ci/build-version.sh`, `ci/check-package.py`, `ci/build-plasmoid.sh`, `tests/test_parser.sh` + synthetic fixture, stub `package/metadata.json` (`io.github.vondor.antigravityusage`), stub `package/contents/ui/main.qml`, stub `package/contents/scripts/fetch_usage.sh`, `.github/workflows/ci.yml` | Needs: `M0.1` merged (runs alongside `M0.2`) | Tier, effort: Standard, high | Human gate: No | Status: `done (#3, CI fix #5)`
 
 ---
 
