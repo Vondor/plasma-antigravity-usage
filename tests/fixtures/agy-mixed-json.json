@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-02-10T10:00:00Z",
+  "quotas": [
+    {
+      "name": "Claude and GPT models",
+      "fiveHour": {
+        "remainingPct": 45,
+        "resetAt": "2026-02-10T15:00:00Z"
+      },
+      "weekly": {
+        "remainingPct": 70,
+        "resetAt": "2026-02-17T00:00:00Z"
+      }
+    },
+    {
+      "label": "Gemini 4 Argon",
+      "weekly": {
+        "remaining_pct": 90,
+        "resets_at": "2026-02-17T00:00:00Z"
+      }
+    },
+    {
+      "label": "Gemini Models",
+      "five_hour": {
+        "remaining_pct": 82,
+        "reset_at": "2026-02-10T15:00:00Z"
+      },
+      "weekly": {
+        "used_pct": 36,
+        "reset_at": "2026-02-17T00:00:00Z"
+      }
+    }
+  ]
+}

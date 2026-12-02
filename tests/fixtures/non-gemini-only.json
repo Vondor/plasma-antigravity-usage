@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "fixture",
+  "fetched_at": "2026-02-10T10:00:00Z",
+  "pools": [
+    {
+      "id": "claude-models",
+      "label": "Claude Models",
+      "five_hour_remaining_pct": 50,
+      "five_hour_reset_at": "2026-02-10T15:00:00Z",
+      "weekly_remaining_pct": 75,
+      "weekly_reset_at": "2026-02-17T00:00:00Z"
+    },
+    {
+      "id": "codex-gpt",
+      "label": "OpenAI GPT Codex",
+      "five_hour_remaining_pct": 80,
+      "five_hour_reset_at": "2026-02-10T15:00:00Z",
+      "weekly_remaining_pct": 60,
+      "weekly_reset_at": "2026-02-17T00:00:00Z"
+    }
+  ]
+}
