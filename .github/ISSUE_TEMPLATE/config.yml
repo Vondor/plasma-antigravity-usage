@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Vondor/plasma-antigravity-usage/security/advisories/new
+    about: Please report security vulnerabilities privately instead of opening a public issue.

@@ -1,0 +1,43 @@
+version = 1
+SPDX-PackageName = "Antigravity Usage"
+SPDX-PackageSupplier = "Fabian Drywa"
+SPDX-PackageDownloadLocation = "https://github.com/Vondor/plasma-antigravity-usage"
+
+# Publisher logo mark (SerpentSoftware). This is a brand mark outside the
+# GPL-3.0-or-later code and documentation license; see
+# LICENSES/LicenseRef-SerpentSoftware-Logo.txt.
+[[annotations]]
+path = [
+  "docs/branding/serpentsoftware-mark.svg",
+  "docs/branding/serpentsoftware-mark-dark.svg",
+]
+SPDX-FileCopyrightText = "2026 SerpentSoftware"
+SPDX-License-Identifier = "LicenseRef-SerpentSoftware-Logo"
+
+# Root license copy and repository ignore rules.
+[[annotations]]
+path = [
+  "LICENSE",
+  ".gitignore",
+]
+SPDX-FileCopyrightText = "2026 Fabian Drywa"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# GitHub issue forms and pull request template.
+[[annotations]]
+path = [
+  ".github/ISSUE_TEMPLATE/**",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+]
+SPDX-FileCopyrightText = "2026 Fabian Drywa"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Pre-annotations for JSON metadata and synthetic test fixtures (added in M0.3+),
+# which cannot carry inline SPDX comment headers.
+[[annotations]]
+path = [
+  "package/metadata.json",
+  "tests/fixtures/**",
+]
+SPDX-FileCopyrightText = "2026 Fabian Drywa"
+SPDX-License-Identifier = "GPL-3.0-or-later"
