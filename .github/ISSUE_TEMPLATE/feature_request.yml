@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Feature request
+description: Suggest an improvement or feature for Antigravity Usage.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: please check `docs/ROADMAP.md`, `docs/DECISIONS.md`, and
+        `AGENTS.md` §4 (Non-goals). Antigravity Usage tracks **Gemini quota pools only**
+        (D-006), stays pure Plasma 6 QML + POSIX `sh`, never scrapes local RPC or
+        undocumented OAuth endpoints, and includes zero telemetry.
+        Please never paste real tokens, account identifiers, or personal data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the use case and why it helps everyday KDE Plasma 6 users.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this work in the panel, popup, fetcher, or settings?
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Privacy, ToS, and simplicity considerations
+      description: Does this keep manual refresh as the default, avoid extra runtime dependencies, and stay simple to understand?
+    validations:
+      required: false
+  - type: input
+    id: made-by
+    attributes:
+      label: "If an AI wrote this issue: tool and model"
+      description: 'Leave empty if you wrote it yourself. Otherwise enter "Made by: <tool> (<model>)", for example "Made by: Example Assistant (model-name 1.2)". Outside-reviewer AI issues also receive the `outside-review` label (AGENTS.md §6).'

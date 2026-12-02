@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Bug report
+description: Report unexpected behavior in Antigravity Usage.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please **never** paste real tokens, credentials,
+        account identifiers, personal emails, or raw private logs — redact or replace
+        them with synthetic examples (`AGENTS.md` §2 rule 8).
+        For a security vulnerability, please use a private GitHub Security Advisory
+        instead of a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: data-source
+    attributes:
+      label: Data source mode
+      options:
+        - Official agy CLI
+        - Passive snapshot file (~/.cache/plasma-antigravity-usage/usage.json)
+        - Not sure / Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Widget, Plasma, and distribution version
+      placeholder: "e.g. Antigravity Usage 0.261202.1, Plasma 6.2, Kubuntu 24.10"
+    validations:
+      required: true
+  - type: input
+    id: made-by
+    attributes:
+      label: "If an AI wrote this issue: tool and model"
+      description: 'Leave empty if you wrote it yourself. Otherwise enter "Made by: <tool> (<model>)", for example "Made by: Example Assistant (model-name 1.2)". Outside-reviewer AI issues also receive the `outside-review` label (AGENTS.md §6).'
