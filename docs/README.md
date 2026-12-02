@@ -19,6 +19,7 @@ Start here after [`../AGENTS.md`](../AGENTS.md) so you read only the files your 
 | [`DECISIONS.md`](DECISIONS.md) | Decision ledger (`D-001` onwards) recording who decided each choice, with `Reserved` rows for parallel steps. |
 | [`ROADMAP.md`](ROADMAP.md) | Milestone overview and step lists for M0, M1, and M2 with status and dependencies. |
 | [`GLOSSARY.md`](GLOSSARY.md) | Plain-language definitions for quota windows, Gemini pools, refresh modes, and Plasma widget packaging terms. |
+| [`TESTING.md`](TESTING.md) | Synthetic-only local/CI test commands, passive-snapshot smoke test steps, and the real-click Plasma 6 UI checklist. |
 
 ## Planned additions (later M0 steps)
 
