@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@serpentsoftware.de",
+                "Name": "SerpentSoftware"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Monitor Google Antigravity / Gemini usage quotas in KDE Plasma 6",
+        "Icon": "utilities-system-monitor",
+        "Id": "io.github.vondor.antigravityusage",
+        "License": "GPL-3.0-or-later",
+        "Name": "Antigravity Usage",
+        "Version": "0.0.0-dev",
+        "Website": "https://github.com/Vondor/plasma-antigravity-usage"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

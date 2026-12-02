@@ -1,0 +1,23 @@
+{
+    "schema_version": 1,
+    "source": "fixture",
+    "fetched_at": "2026-01-15T12:00:00Z",
+    "pools": [
+        {
+            "id": "gemini-models",
+            "label": "Gemini Models",
+            "five_hour_remaining_pct": 82,
+            "five_hour_reset_at": "2026-01-15T16:30:00Z",
+            "weekly_remaining_pct": 64,
+            "weekly_reset_at": "2026-01-20T00:00:00Z"
+        },
+        {
+            "id": "gemini-4-argon",
+            "label": "Gemini 4 Argon",
+            "five_hour_remaining_pct": 95,
+            "five_hour_reset_at": "2026-01-15T16:30:00Z",
+            "weekly_remaining_pct": 90,
+            "weekly_reset_at": "2026-01-20T00:00:00Z"
+        }
+    ]
+}
