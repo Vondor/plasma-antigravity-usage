@@ -74,8 +74,25 @@ jobs:
         run: |
           set -euo pipefail
           QMLLINT=$(command -v qmllint6 || command -v qmllint || echo /usr/lib/qt6/bin/qmllint)
+          "$QMLLINT" --version
+          HELP=$("$QMLLINT" --help)
+
+          ARGS=()
+          if grep -Eq '(^|[[:space:]])--import([[:space:]]|=)' <<< "$HELP"; then
+            ARGS+=(--import info)
+          fi
+          if grep -Eq '(^|[[:space:]])--missing-type([[:space:]]|=)' <<< "$HELP"; then
+            ARGS+=(--missing-type info)
+          elif grep -Eq '(^|[[:space:]])--type([[:space:]]|=)' <<< "$HELP"; then
+            ARGS+=(--type info)
+          fi
+          if grep -Eq '(^|[[:space:]])--unqualified([[:space:]]|=)' <<< "$HELP"; then
+            ARGS+=(--unqualified info)
+          fi
+
+          echo "Running: $QMLLINT ${ARGS[*]:-}"
           find package/contents/ui -type f -name '*.qml' -print0 | \
-            xargs -0 "$QMLLINT" --import info --type info --unqualified info
+            xargs -0 "$QMLLINT" ${ARGS[@]+"${ARGS[@]}"}
 
   parser-tests:
     name: Parser tests
