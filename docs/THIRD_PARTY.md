@@ -31,15 +31,29 @@ Every file adapted from the upstream repositories above retains its original `SP
 | `izll` | 2025, 2026 | Core plasmoid QML structure, `CompactView.qml`, `Translations.qml`, settings layout, and script/parser conventions |
 | `Hody` | 2026 | `UsageRing.qml`, `TrendChart.qml`, `ModelRow.qml`, `FullView.qml` |
 | `Gabriel A. Devenyi` | 2026 | `CacheStore.qml` (lazy `QtQuick.LocalStorage` wrapper with fallback) |
-| `noctuum` | 2026 | `ServiceStatusCard.qml` *(preserved if this component is adapted)* |
+| `noctuum` | 2026 | `ServiceStatusCard.qml` *(not adapted: Antigravity does not use Claude's status page)* |
 
-### Per-File Provenance Ledger (populated in M1)
+### Per-File Provenance Ledger
 
-No upstream QML files have been imported yet during M0 (governance and CI setup). As each adapted file lands in Milestone M1 (`M1.2`–`M1.5`), its local path, upstream repository, exact upstream commit SHA, and preserved copyright holders will be recorded in the table below.
+All M1 adapted files derive from `izll/plasma-claude-usage` at commit `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` (`v2.7.1`, `GPL-3.0-or-later`), with `CompactView.qml` and `FullView.qml` additionally cross-checked against `izll/plasma-codex-usage` at commit `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` (`GPL-3.0-or-later`). `ServiceStatusCard.qml` (`noctuum`) was not adapted because Antigravity does not use Claude's status page.
 
-| Local File | Upstream Repository | Upstream Commit SHA | Preserved Copyright Holders | License |
-|---|---|---|---|---|
-| *(populated as adapted files land in M1)* | — | — | — | `GPL-3.0-or-later` |
+| Local File | Upstream Repository | Upstream Commit SHA | Preserved Copyright Holders | License | Notes |
+|---|---|---|---|---|---|
+| `package/contents/ui/CacheStore.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 izll`, `2026 Gabriel A. Devenyi`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 |
+| `package/contents/ui/main.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 / #11 |
+| `package/contents/config/main.xml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 |
+| `package/contents/config/config.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 / #10 |
+| `package/contents/ui/UsageRing.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #9 |
+| `package/contents/ui/ModelRow.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #9 |
+| `package/contents/ui/CompactView.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #9; cross-checked against `izll/plasma-codex-usage` @ `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` |
+| `package/contents/ui/Translations.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/configGeneral.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/configPanel.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/configPopup.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/FullView.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #11; cross-checked against `izll/plasma-codex-usage` @ `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` for popup layout-loop safety |
+| `package/contents/ui/TrendChart.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #11 |
+
+**Original project files (not adapted from upstream):** `package/contents/ui/usageparser.js` (PR #7), `package/contents/scripts/fetch_usage.sh` (PR #3 / #8), `package/contents/icons/antigravity-usage-widget.svg` (PR #9), `package/contents/ui/configSource.qml` (PR #10), and `install.sh` (PR #11) are original Antigravity Usage files licensed under `GPL-3.0-or-later` (`2026 Fabian Drywa`).
 
 ---
 
