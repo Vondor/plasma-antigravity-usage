@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dco:
+    name: DCO sign-off
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify Signed-off-by trailers
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            commits=$(git log --no-merges --format=%H "${BASE_SHA}..${HEAD_SHA}")
+          else
+            commits=$(git rev-parse HEAD)
+          fi
+
+          missing=0
+          for sha in $commits; do
+            if ! git log -1 --format=%B "$sha" | grep -Eq '^Signed-off-by: [^<>]+ <[^[:space:]<>]+@[^[:space:]<>]+>$'; then
+              echo "::error::Commit $sha is missing a valid 'Signed-off-by: Name <email>' trailer (D-011)."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+  reuse:
+    name: Licence headers (REUSE)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run REUSE compliance lint
+        uses: fsfe/reuse-action@v5
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install lint tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            shellcheck \
+            qt6-declarative-dev-tools \
+            qml6-module-qtquick
+      - name: ShellCheck
+        run: shellcheck ci/*.sh tests/*.sh package/contents/scripts/*.sh
+      - name: Python syntax check
+        run: python3 -m py_compile ci/check-package.py
+      - name: QML lint
+        run: |
+          set -euo pipefail
+          QMLLINT=$(command -v qmllint6 || command -v qmllint || echo /usr/lib/qt6/bin/qmllint)
+          find package/contents/ui -type f -name '*.qml' -print0 | \
+            xargs -0 "$QMLLINT" --import info --type info --unqualified info
+
+  parser-tests:
+    name: Parser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run synthetic parser and harness tests
+        run: sh tests/test_parser.sh
+
+  package-and-build:
+    name: Package and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate package metadata and Plasma 6 guardrails
+        run: python3 ci/check-package.py
+      - name: Build versioned .plasmoid archive
+        run: |
+          set -euo pipefail
+          VERSION=$(sh ci/build-version.sh)
+          DISPLAY_VERSION=$(sh ci/build-version.sh --display)
+          sh ci/build-plasmoid.sh dist
+          ARCHIVE="dist/antigravity-usage-${VERSION}.plasmoid"
+
+          python3 - "$ARCHIVE" "$VERSION" <<'PY'
+          import json, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1], "r") as zf:
+              meta = json.loads(zf.read("metadata.json").decode("utf-8"))
+              assert meta["KPlugin"]["Version"] == sys.argv[2], (
+                  f"Expected stamped version {sys.argv[2]!r}, got {meta['KPlugin']['Version']!r}"
+              )
+          print(f"Verified stamped version {sys.argv[2]} in {sys.argv[1]}")
+          PY
+
+          git diff --exit-code -- package/metadata.json
+          {
+            echo "### Built Plasmoid Artifact"
+            echo "- **Version:** \`${DISPLAY_VERSION}\`"
+            echo "- **Archive:** \`${ARCHIVE}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload .plasmoid artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: antigravity-usage-plasmoid
+          path: dist/*.plasmoid
+          if-no-files-found: error
