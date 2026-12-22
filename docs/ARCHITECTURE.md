@@ -56,6 +56,8 @@ Antigravity Usage (`io.github.vondor.antigravityusage`) is a pure KDE Plasma 6 w
 
 - **Official `agy` CLI mode (`--mode agy`):** Cascades `agy usage --json` -> `agy -p "/usage" --output-format json` -> plain `agy -p "/usage"` (TSV/table), short-circuiting on terminal errors (`cli_missing`, `not_signed_in`, `timeout`, `payload_too_large`, `no_gemini_pools`).
 - **Passive snapshot file mode (`--mode snapshot`):** Reads `~/.cache/plasma-antigravity-usage/usage.json` (or a custom path supplied via the `SNAPSHOT_FILE` environment variable or `--snapshot <path>`) without invoking `agy` or initiating any network request. Users or external scripts may refresh this file on their own schedule.
+- **Real `agy` report layout:** `agy usage --json` returns `command.data.groups[]`, each group (pool) holding `buckets[]` with `window` (`5h` or `weekly`), `remaining_fraction` (0 to 1) and `reset_time`. Unknown windows and buckets without a value are skipped, never guessed. Synthetic example: `tests/fixtures/agy-usage-groups.json`.
+- **Finding `agy`:** the fetcher uses `PATH` first, then `~/.local/bin/agy`, where the official Linux installer puts it. That folder is often added only in the shell's rc file, so a Plasma session may not have it.
 - **Refresh policy:** Defaults to **manual on-click refresh** so the widget never generates background CLI or network traffic on its own. An optional auto-refresh interval (`5..120` minutes, default `15`) is available in Settings with an always-visible consumer-ToS notice citing Google AI Developers Forum `#203369` (D-057).
 
 ### 2. Fetcher Script (`package/contents/scripts/fetch_usage.sh`)

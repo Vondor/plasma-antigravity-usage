@@ -319,6 +319,15 @@ def validate_qml_guardrails(package_dir: Path, errors: list[str]) -> None:
                 )
 
 
+def validate_self_bindings(package_dir: Path, errors: list[str]) -> None:
+    """Reject `name: name` bindings: QML resolves the value to the property itself (a loop)."""
+    for qml_file in sorted((package_dir / "contents").rglob("*.qml")):
+        for line_no, line in enumerate(qml_file.read_text(encoding="utf-8").splitlines(), 1):
+            match = re.fullmatch(r"\s*([A-Za-z_]\w*)\s*:\s*([A-Za-z_]\w*)\s*;?\s*(?://.*)?", line)
+            if match and match.group(1) == match.group(2):
+                errors.append(f"{qml_file}:{line_no}: '{match.group(1)}' is bound to itself (binding loop)")
+
+
 def validate_credential_guardrails(package_dir: Path, errors: list[str]) -> None:
     """Enforce Guardrail #6 / D-012 across all QML, JS, and shell scripts in package/."""
     code_files = sorted(
@@ -361,6 +370,7 @@ def main(argv: list[str]) -> int:
     validate_metadata(package_dir, errors)
     validate_layout(package_dir, errors)
     validate_qml_guardrails(package_dir, errors)
+    validate_self_bindings(package_dir, errors)
     validate_credential_guardrails(package_dir, errors)
 
     if errors:

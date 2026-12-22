@@ -1,0 +1,68 @@
+{
+  "command": {
+    "name": "usage",
+    "data": {
+      "description": "Synthetic quota report in the layout of agy usage --json.",
+      "groups": [
+        {
+          "name": "Gemini Models",
+          "description": "Synthetic group",
+          "buckets": [
+            {
+              "id": "gemini-weekly",
+              "name": "Weekly Limit Remaining",
+              "window": "weekly",
+              "remaining_fraction": 0.64,
+              "reset_time": "2026-02-17T00:00:00Z"
+            },
+            {
+              "id": "gemini-5h",
+              "name": "Five Hour Limit Remaining",
+              "window": "5h",
+              "remaining_fraction": 0.82,
+              "reset_time": "2026-02-10T15:00:00Z"
+            },
+            {
+              "id": "gemini-daily",
+              "name": "Unknown Window",
+              "window": "daily",
+              "remaining_fraction": 0.01
+            }
+          ]
+        },
+        {
+          "name": "Claude and GPT models",
+          "buckets": [
+            {
+              "id": "3p-5h",
+              "name": "Five Hour Limit Remaining",
+              "window": "5h",
+              "remaining_fraction": 0.45,
+              "reset_time": "2026-02-10T15:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "Gemini 4 Argon",
+          "buckets": [
+            {
+              "id": "argon-weekly",
+              "name": "Weekly Limit Remaining",
+              "window": "weekly",
+              "remaining_fraction": 0.9,
+              "reset_time": "2026-02-17T00:00:00Z"
+            },
+            {
+              "id": "argon-5h",
+              "name": "No value reported",
+              "window": "5h"
+            }
+          ]
+        },
+        {
+          "name": "Information only"
+        }
+      ]
+    }
+  }
+}

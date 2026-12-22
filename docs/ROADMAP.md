@@ -41,6 +41,8 @@ Status values: `todo` · `doing` · `done`. Step lists below leave a blank line 
 
 - **docs/m1-p1 — Phase 1 Ledger & Provenance Closeout** | Scope: Update `docs/ROADMAP.md` (`M1.0`..`M1.5` `done`), fill reserved rows `D-041`..`D-060` in `docs/DECISIONS.md` (preserving `D-061`..`D-070` spare block), record per-file upstream SHAs in `docs/THIRD_PARTY.md`, and sync `docs/ARCHITECTURE.md` | Needs: `M1.4` merged | Tier, effort: Standard, medium | Human gate: No | Status: `done (PR #12)`
 
+- **M1 fixes — Real `agy` layout, saved values after restart, popup texts** | Scope: read `command.data.groups[].buckets[]`, find `agy` in `~/.local/bin`, load the saved cache at startup, fix the popup's self-referencing translations binding, create the snapshot folder in the setup command | Needs: M1.4 | Human gate: No | Status: `done`
+
 ---
 
 ## M2 Scope — Polish, Notifications, i18n Verification & KDE Store Prep

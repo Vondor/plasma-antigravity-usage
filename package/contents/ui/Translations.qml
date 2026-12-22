@@ -116,7 +116,7 @@ QtObject {
             "Request timed out": "Request timed out",
             "The agy CLI did not finish in time. Click Refresh to try again, or switch to Passive local snapshot mode.": "The agy CLI did not finish in time. Click Refresh to try again, or switch to Passive local snapshot mode.",
             "Snapshot file not found": "Snapshot file not found",
-            "Create the snapshot file with 'agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.": "Create the snapshot file with 'agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.",
+            "Create the snapshot file with 'mkdir -p ~/.cache/plasma-antigravity-usage && agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.": "Create the snapshot file with 'mkdir -p ~/.cache/plasma-antigravity-usage && agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.",
             "Output too large": "Output too large",
             "The quota output exceeded the safety size limit. Check your agy CLI output or snapshot file.": "The quota output exceeded the safety size limit. Check your agy CLI output or snapshot file.",
             "Could not read quota data": "Could not read quota data",
@@ -227,7 +227,7 @@ QtObject {
             "Request timed out": "Zeitüberschreitung bei der Abfrage",
             "The agy CLI did not finish in time. Click Refresh to try again, or switch to Passive local snapshot mode.": "Die agy-CLI hat nicht rechtzeitig geantwortet. Klicken Sie auf Aktualisieren für einen neuen Versuch oder wechseln Sie zum passiven lokalen Snapshot-Modus.",
             "Snapshot file not found": "Snapshot-Datei nicht gefunden",
-            "Create the snapshot file with 'agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.": "Erstellen Sie die Snapshot-Datei mit ‚agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json‘ oder prüfen Sie den Pfad in den Quelleneinstellungen.",
+            "Create the snapshot file with 'mkdir -p ~/.cache/plasma-antigravity-usage && agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.": "Erstellen Sie die Snapshot-Datei mit ‚mkdir -p ~/.cache/plasma-antigravity-usage && agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json‘ oder prüfen Sie den Pfad in den Quelleneinstellungen.",
             "Output too large": "Ausgabe zu groß",
             "The quota output exceeded the safety size limit. Check your agy CLI output or snapshot file.": "Die Kontingentausgabe hat das Sicherheitslimit überschritten. Prüfen Sie die Ausgabe der agy-CLI oder Ihre Snapshot-Datei.",
             "Could not read quota data": "Kontingentdaten konnten nicht gelesen werden",
@@ -848,7 +848,7 @@ QtObject {
         case "timeout":
             return tr("The agy CLI did not finish in time. Click Refresh to try again, or switch to Passive local snapshot mode.")
         case "snapshot_missing":
-            return tr("Create the snapshot file with 'agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.")
+            return tr("Create the snapshot file with 'mkdir -p ~/.cache/plasma-antigravity-usage && agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json' or check the path in Source settings.")
         case "payload_too_large":
             return tr("The quota output exceeded the safety size limit. Check your agy CLI output or snapshot file.")
         case "parse_error":

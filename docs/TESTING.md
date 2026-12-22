@@ -88,6 +88,7 @@ Items below require a real KDE Plasma 6 desktop session and real clicks (cannot 
 - [ ] **Extra Gemini pools:** Synthetic `Gemini 4 Argon` appears under **Other Gemini Pools** when enabled, hides cleanly when disabled, and skips any `null` window without blank rows; non-Gemini pools never appear.
 - [ ] **7-Day Trend chart:** Displays `"No trend data yet"` with fewer than 2 samples and plots both `5h` and `7d` lines (respecting `Show remaining instead of used`) once 2+ samples are recorded.
 - [ ] **Manual-default refresh:** Fresh widget starts in empty state (`No quota data yet`) with zero background polling; clicking **Refresh** transitions through `Refreshing...` to loaded data and updates the footer timestamp.
+- [ ] **Values survive a restart:** After a successful **Refresh**, restart Plasma; the last values and the 7-day trend are still there, and the next refresh adds a trend point instead of starting over.
 - [ ] **Error states (zero dead ends):** Missing `agy` binary (`cli_missing`) or missing snapshot file (`snapshot_missing`) displays plain-language title, actionable guidance, and a working **Refresh** button while keeping any previously cached values visible.
 
 ### Settings, i18n, and Themes
