@@ -582,6 +582,36 @@ def ingest_pool_item(item: object, fallback_name: str, pools_by_id: dict, order:
     merge_pool(pools_by_id, order, raw_id, raw_label, five_pct, five_reset, week_pct, week_reset)
 
 
+def ingest_group(group: object, pools_by_id: dict, order: list, state: dict) -> None:
+    """Merge one agy quota group (named pool with one bucket per window)."""
+    if not isinstance(group, dict):
+        return
+    label = clean_text(group.get("name") or "", 120)
+    buckets = group.get("buckets")
+    if not label or not isinstance(buckets, list):
+        return
+    for bucket in buckets:
+        if not isinstance(bucket, dict):
+            continue
+        # Unknown windows are skipped: never show them as a 5h or weekly value.
+        kind = None
+        for key in ("window", "id", "name"):
+            if bucket.get(key):
+                kind = classify_window_name(bucket[key])
+                break
+        pct, reset = extract_window_obj(bucket)
+        if kind is None or pct is None:
+            continue
+        state["saw_quota_entry"] = True
+        if not is_gemini_only("", label):
+            state["saw_non_gemini"] = True
+            continue
+        if kind == "five_hour":
+            merge_pool(pools_by_id, order, "", label, pct, reset, None, None)
+        else:
+            merge_pool(pools_by_id, order, "", label, None, None, pct, reset)
+
+
 def parse_json_obj(obj: object, pools_by_id: dict, order: list, state: dict, depth: int = 0) -> None:
     if depth > 4:
         return
@@ -613,6 +643,15 @@ def parse_json_obj(obj: object, pools_by_id: dict, order: list, state: dict, dep
         if code and not obj.get("pools"):
             state["explicit_error"] = (code, msg or "Quota source reported an error.")
 
+    # Real `agy` report shape: groups[].buckets[] (wrapped in command.data by both
+    # `agy usage --json` and `agy -p "/usage" --output-format json`).
+    groups = obj.get("groups")
+    if isinstance(groups, list):
+        state["saw_valid_container"] = True
+        for group in groups:
+            ingest_group(group, pools_by_id, order, state)
+        return
+
     # Look for pool collections
     container_found = False
     for key in ("pools", "quotas", "models", "buckets", "entries", "limits", "windows", "items"):
@@ -634,7 +673,7 @@ def parse_json_obj(obj: object, pools_by_id: dict, order: list, state: dict, dep
         return
 
     # Unwrap nested data/usage/quota envelopes
-    for key in ("data", "usage", "quota", "summary", "payload"):
+    for key in ("command", "data", "usage", "quota", "summary", "payload"):
         nested = obj.get(key)
         if isinstance(nested, (dict, list)):
             parse_json_obj(nested, pools_by_id, order, state, depth + 1)
@@ -964,6 +1003,14 @@ run_agy_mode() {
             fi
             ;;
         *)
+            # The official Linux installer uses ~/.local/bin, which is often added to PATH
+            # only in the shell's rc file and is then missing in the Plasma session.
+            if ! command -v "$AGY_BIN" >/dev/null 2>&1 \
+                && [ -n "${HOME:-}" ] \
+                && [ -f "$HOME/.local/bin/$AGY_BIN" ] \
+                && [ -x "$HOME/.local/bin/$AGY_BIN" ]; then
+                AGY_BIN="$HOME/.local/bin/$AGY_BIN"
+            fi
             if ! command -v "$AGY_BIN" >/dev/null 2>&1; then
                 emit_error_json "agy" "cli_missing" \
                     "Official 'agy' CLI not found on PATH. Install the Antigravity CLI or switch to passive snapshot mode."

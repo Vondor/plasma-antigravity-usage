@@ -43,8 +43,9 @@ echo "[2/9] Testing fetch_usage.sh --fixture normalization (D-024 JSON, mixed ag
 SAMPLE_OUT=$(sh "$FETCHER" --fixture "$REPO_ROOT/tests/fixtures/sample-usage.json")
 MIXED_JSON_OUT=$(sh "$FETCHER" --fixture "$REPO_ROOT/tests/fixtures/agy-mixed-json.json")
 MIXED_TSV_OUT=$(sh "$FETCHER" --fixture "$REPO_ROOT/tests/fixtures/agy-fallback-tsv.tsv")
+GROUPS_JSON_OUT=$(sh "$FETCHER" --fixture "$REPO_ROOT/tests/fixtures/agy-usage-groups.json")
 
-python3 - "$SAMPLE_OUT" "$MIXED_JSON_OUT" "$MIXED_TSV_OUT" <<'PY'
+python3 - "$SAMPLE_OUT" "$MIXED_JSON_OUT" "$MIXED_TSV_OUT" "$GROUPS_JSON_OUT" <<'PY'
 import json, sys
 
 FORBIDDEN_TERMS = ("claude", "codex", "gpt", "openai", "anthropic")
@@ -89,7 +90,11 @@ assert [p["id"] for p in sample["pools"]] == ["gemini-models", "gemini-4-argon"]
 assert sample["pools"][0]["five_hour_remaining_pct"] == 82
 assert sample["pools"][0]["weekly_remaining_pct"] == 64
 
-for label, raw in (("agy-mixed-json.json", sys.argv[2]), ("agy-fallback-tsv.tsv", sys.argv[3])):
+for label, raw in (
+    ("agy-mixed-json.json", sys.argv[2]),
+    ("agy-fallback-tsv.tsv", sys.argv[3]),
+    ("agy-usage-groups.json", sys.argv[4]),
+):
     parsed = validate_ok_payload(raw, label, "fixture")
     ids = [p["id"] for p in parsed["pools"]]
     assert ids == ["gemini-models", "gemini-4-argon"], f"{label}: unexpected pool order/set {ids}"
@@ -173,7 +178,22 @@ chmod +x "$FAKE_BIN_DIR/agy-fallback-plain"
 
 AGY_FALLBACK_PLAIN_OUT=$(AGY_BIN="$FAKE_BIN_DIR/agy-fallback-plain" sh "$FETCHER" --mode agy)
 
-python3 - "$AGY_PRIMARY_OUT" "$AGY_DEFAULT_OUT" "$AGY_FALLBACK_TSV_OUT" "$AGY_FALLBACK_PLAIN_OUT" <<'PY'
+# Stub 4: agy exists only in ~/.local/bin (official installer path) and not on PATH.
+# The report must be read from the first call, so any fallback call fails the test.
+FAKE_HOME="$TMP_DIR/fake-home"
+mkdir -p "$FAKE_HOME/.local/bin"
+cat > "$FAKE_HOME/.local/bin/agy-home-only" <<EOF
+#!/bin/sh
+if [ "\${1:-}" = "usage" ] && [ "\${2:-}" = "--json" ]; then
+    cat "$REPO_ROOT/tests/fixtures/agy-usage-groups.json"
+    exit 0
+fi
+exit 1
+EOF
+chmod +x "$FAKE_HOME/.local/bin/agy-home-only"
+AGY_HOME_OUT=$(HOME="$FAKE_HOME" AGY_BIN=agy-home-only sh "$FETCHER" --mode agy)
+
+python3 - "$AGY_PRIMARY_OUT" "$AGY_DEFAULT_OUT" "$AGY_FALLBACK_TSV_OUT" "$AGY_FALLBACK_PLAIN_OUT" "$AGY_HOME_OUT" <<'PY'
 import json, sys
 
 for name, raw in (
@@ -181,6 +201,7 @@ for name, raw in (
     ("agy-default", sys.argv[2]),
     ("agy-fallback-tsv", sys.argv[3]),
     ("agy-fallback-plain", sys.argv[4]),
+    ("agy-home-only", sys.argv[5]),
 ):
     data = json.loads(raw)
     assert data["schema_version"] == 1, name
@@ -482,6 +503,13 @@ cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_oauth_cfg"
 printf '\nTOKEN_FILE="/home/example/.config/Antigravity/token.json"\n' >> "$TMP_DIR/pkg_oauth_cfg/contents/scripts/fetch_usage.sh"
 if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_oauth_cfg" >/dev/null 2>&1; then
     fail "check-package.py failed to reject .config/Antigravity in package/"
+fi
+
+# 5k. Self-referencing QML binding (name: name) must be rejected
+cp -R -p "$REPO_ROOT/package" "$TMP_DIR/pkg_self_bind"
+printf '\nFullView {\n    trans: trans\n}\n' >> "$TMP_DIR/pkg_self_bind/contents/ui/main.qml"
+if python3 "$REPO_ROOT/ci/check-package.py" "$TMP_DIR/pkg_self_bind" >/dev/null 2>&1; then
+    fail "check-package.py failed to reject self-referencing QML binding"
 fi
 echo "  OK: static Plasma 6 guardrails catch forbidden patterns (and permit CacheStore.qml LocalStorage)"
 

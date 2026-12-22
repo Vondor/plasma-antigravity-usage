@@ -97,8 +97,6 @@ PlasmoidItem {
         }
     }
 
-    readonly property var cacheStore: cacheLoader.status === Loader.Ready ? cacheLoader.item : null
-
     function dropConfigFallbackCache() {
         if ((Plasmoid.configuration.usageCache || "") !== "") {
             Plasmoid.configuration.usageCache = ""
@@ -144,13 +142,16 @@ PlasmoidItem {
     function loadCache() {
         root.cacheInitialized = true
 
+        // Read the Loader directly: a property bound to its status is not updated yet
+        // when onStatusChanged calls this function, which skipped the saved cache.
+        var store = cacheLoader.item
         var usageRaw = ""
         var historyRaw = ""
         var loadedFromSqlite = false
 
-        if (root.cacheStore) {
-            usageRaw = root.cacheStore.read("usageCache") || ""
-            historyRaw = root.cacheStore.read("historyCache") || ""
+        if (store) {
+            usageRaw = store.read("usageCache") || ""
+            historyRaw = store.read("historyCache") || ""
             loadedFromSqlite = usageRaw.length > 0 || historyRaw.length > 0
         }
 
@@ -187,9 +188,10 @@ PlasmoidItem {
         var historyJson = UsageParser.serializeHistoryJson(root.trendHistory)
         var usageJson = typeof rawUsageJson === "string" ? rawUsageJson : ""
 
-        if (root.cacheStore) {
-            var usageOk = usageJson === "" || root.cacheStore.write("usageCache", usageJson)
-            var historyOk = root.cacheStore.write("historyCache", historyJson)
+        var store = cacheLoader.item
+        if (store) {
+            var usageOk = usageJson === "" || store.write("usageCache", usageJson)
+            var historyOk = store.write("historyCache", historyJson)
             if (usageOk && historyOk) {
                 root.dropConfigFallbackCache()
                 return
@@ -334,7 +336,8 @@ PlasmoidItem {
 
     fullRepresentation: FullView {
         rootItem: root
-        trans: trans
+        // Not "trans: trans": inside FullView that name is its own property (binding loop).
+        trans: root.translations
     }
 
     toolTipMainText: root.tr("Antigravity Usage")

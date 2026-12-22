@@ -101,7 +101,7 @@ KCM.SimpleKCM {
             readOnly: true
             selectByMouse: true
             font.family: "monospace"
-            text: "agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json"
+            text: "mkdir -p ~/.cache/plasma-antigravity-usage && agy usage --json > ~/.cache/plasma-antigravity-usage/usage.json"
             Layout.fillWidth: true
             Layout.maximumWidth: Kirigami.Units.gridUnit * 28
         }
