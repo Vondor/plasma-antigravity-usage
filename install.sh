@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-FileCopyrightText: 2026 Fabian Stöhr
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Local developer installer and uninstaller for Antigravity Usage (Plasma 6).

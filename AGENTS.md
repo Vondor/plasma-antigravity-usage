@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Fabian Drywa -->
+<!-- SPDX-FileCopyrightText: 2026 Fabian Stöhr -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # AGENTS.md — Read this first
@@ -8,7 +8,7 @@ This file is the entry point for **every AI agent** working in this repository. 
 - Project name: **Antigravity Usage** (package ID `io.github.vondor.antigravityusage`, D-003)
 - License: **GPL-3.0-or-later** (D-001)
 - Homepage: `https://github.com/Vondor/plasma-antigravity-usage` (D-002; never `serpentsoftware.de`)
-- Human maintainer: the repository owner (Vondor / Fabian Drywa), who has the final say (§3).
+- Human maintainer: the repository owner (Vondor / Fabian Stöhr), who has the final say (§3).
 
 This project is built primarily by AI agents. Write code, tests, docs, and commit messages so that the *next* agent can continue without guessing.
 
@@ -111,7 +111,7 @@ The following actions always require explicit maintainer approval and merge:
 4. **DCO sign-off and co-author trailers (D-011).** Every commit in this repository must end with:
    ```text
    Co-authored-by: Gemini <200291788+gemini-code-assist@users.noreply.github.com>
-   Signed-off-by: Fabian Drywa <dev@serpentsoftware.de>
+   Signed-off-by: Fabian Stöhr <dev@serpentsoftware.de>
    ```
    (Other authorized team agents substitute their own co-author trailer where applicable while keeping the DCO sign-off.) Verify with `git log -1 --format=%B` that there is no duplicate `Signed-off-by` line for another identity.
 5. **Attribution (`Made by`).** Every pull request description and every AI-written issue begins with `Made by: <tool> (<model>)` (write `unknown` if the model ID is unknown). Outside-reviewer issues carry the label `outside-review`. Every decision row in [`docs/DECISIONS.md`](docs/DECISIONS.md) records who decided it.

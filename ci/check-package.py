@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-FileCopyrightText: 2026 Fabian Stöhr
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Validate the Plasma 6 widget package layout, metadata, and static guardrails.
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-FileCopyrightText: 2026 Fabian Stöhr
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Shared lint runner for local verification and GitHub Actions CI parity (D-041, Q-20).

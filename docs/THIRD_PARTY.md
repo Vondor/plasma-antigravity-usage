@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Fabian Drywa -->
+<!-- SPDX-FileCopyrightText: 2026 Fabian Stöhr -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # Third-Party Code, Attribution & Runtime Components
@@ -24,7 +24,7 @@ Maintainer approval recorded in [`docs/DECISIONS.md`](DECISIONS.md) (D-004, Q-5)
 
 ### Preserved Upstream Copyright Holders
 
-Every file adapted from the upstream repositories above retains its original `SPDX-FileCopyrightText` notices alongside `Fabian Drywa` for Antigravity Usage modifications:
+Every file adapted from the upstream repositories above retains its original `SPDX-FileCopyrightText` notices alongside `Fabian Stöhr` for Antigravity Usage modifications:
 
 | Copyright Holder | Years | Components |
 |---|---|---|
@@ -39,21 +39,21 @@ All M1 adapted files derive from `izll/plasma-claude-usage` at commit `1a8587975
 
 | Local File | Upstream Repository | Upstream Commit SHA | Preserved Copyright Holders | License | Notes |
 |---|---|---|---|---|---|
-| `package/contents/ui/CacheStore.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 izll`, `2026 Gabriel A. Devenyi`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 |
-| `package/contents/ui/main.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 / #11 |
-| `package/contents/config/main.xml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 |
-| `package/contents/config/config.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #7 / #10 |
-| `package/contents/ui/UsageRing.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #9 |
-| `package/contents/ui/ModelRow.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #9 |
-| `package/contents/ui/CompactView.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #9; cross-checked against `izll/plasma-codex-usage` @ `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` |
-| `package/contents/ui/Translations.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
-| `package/contents/ui/configGeneral.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
-| `package/contents/ui/configPanel.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
-| `package/contents/ui/configPopup.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #10 |
-| `package/contents/ui/FullView.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #11; cross-checked against `izll/plasma-codex-usage` @ `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` for popup layout-loop safety |
-| `package/contents/ui/TrendChart.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Drywa` | `GPL-3.0-or-later` | PR #11 |
+| `package/contents/ui/CacheStore.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 izll`, `2026 Gabriel A. Devenyi`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #7 |
+| `package/contents/ui/main.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #7 / #11 |
+| `package/contents/config/main.xml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #7 |
+| `package/contents/config/config.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #7 / #10 |
+| `package/contents/ui/UsageRing.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #9 |
+| `package/contents/ui/ModelRow.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #9 |
+| `package/contents/ui/CompactView.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025-2026 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #9; cross-checked against `izll/plasma-codex-usage` @ `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` |
+| `package/contents/ui/Translations.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/configGeneral.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/configPanel.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/configPopup.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #10 |
+| `package/contents/ui/FullView.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2025 izll`, `2026 Hody`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #11; cross-checked against `izll/plasma-codex-usage` @ `e3d8552a6809d03c73b5c9ef29e195f51663ac5d` for popup layout-loop safety |
+| `package/contents/ui/TrendChart.qml` | `izll/plasma-claude-usage` (`v2.7.1`) | `1a85879758ab0491f35d74d6a6c86b98d5ff5ecf` | `2026 Hody`, `2026 Fabian Stöhr` | `GPL-3.0-or-later` | PR #11 |
 
-**Original project files (not adapted from upstream):** `package/contents/ui/usageparser.js` (PR #7), `package/contents/scripts/fetch_usage.sh` (PR #3 / #8), `package/contents/icons/antigravity-usage-widget.svg` (PR #9), `package/contents/ui/configSource.qml` (PR #10), and `install.sh` (PR #11) are original Antigravity Usage files licensed under `GPL-3.0-or-later` (`2026 Fabian Drywa`).
+**Original project files (not adapted from upstream):** `package/contents/ui/usageparser.js` (PR #7), `package/contents/scripts/fetch_usage.sh` (PR #3 / #8), `package/contents/icons/antigravity-usage-widget.svg` (PR #9), `package/contents/ui/configSource.qml` (PR #10), and `install.sh` (PR #11) are original Antigravity Usage files licensed under `GPL-3.0-or-later` (`2026 Fabian Stöhr`).
 
 ---
 

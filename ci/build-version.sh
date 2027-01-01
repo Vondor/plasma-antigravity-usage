@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Fabian Drywa
+# SPDX-FileCopyrightText: 2026 Fabian Stöhr
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Computes the per-build version <major>.YYMMDD.N from git history (D-010):

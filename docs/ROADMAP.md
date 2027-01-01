@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Fabian Drywa -->
+<!-- SPDX-FileCopyrightText: 2026 Fabian Stöhr -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # Roadmap
