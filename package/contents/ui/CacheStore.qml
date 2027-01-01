@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 izll
 // SPDX-FileCopyrightText: 2026 Gabriel A. Devenyi
-// SPDX-FileCopyrightText: 2026 Fabian Drywa
+// SPDX-FileCopyrightText: 2026 Fabian Stöhr
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
